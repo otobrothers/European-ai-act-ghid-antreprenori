@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Act UE — Ghid pentru Antreprenori Români</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --blue: #1a2744;
+    --accent: #e8c547;
+    --accent2: #4d9fff;
+    --text: #e8e4d9;
+    --muted: #8a8878;
+    --card: #111827;
+    --card2: #0d1520;
+    --green: #3ecf8e;
+    --red: #f4694b;
+    --orange: #f5a623;
+    --border: rgba(232,197,71,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    padding: 60px 40px 40px;
+    background: linear-gradient(135deg, #070b14 0%, #0a1428 50%, #0f1d38 100%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(77,159,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .eu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .eu-badge span { opacity: 0.6; }
+  h1 {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    color: #fff;
+    max-width: 700px;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .meta-item strong { color: var(--accent2); }
+
+  /* ─── NAV TABS ─── */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--card2);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 14px 22px;
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── MAIN ─── */
+  .main { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── RISK METER (Overview) ─── */
+  .intro-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 32px;
+    padding: 24px;
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+  }
+  .intro-text strong { color: var(--text); }
+
+  .risk-pyramid {
+    display: grid;
+    gap: 8px;
+    margin: 32px 0;
+  }
+  .risk-level {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .risk-level:hover { transform: translateX(4px); }
+  .risk-level.unacceptable { background: rgba(244,105,75,0.12); border-color: rgba(244,105,75,0.3); }
+  .risk-level.high { background: rgba(245,166,35,0.10); border-color: rgba(245,166,35,0.3); }
+  .risk-level.limited { background: rgba(77,159,255,0.08); border-color: rgba(77,159,255,0.25); }
+  .risk-level.minimal { background: rgba(62,207,142,0.08); border-color: rgba(62,207,142,0.2); }
+  .risk-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .unacceptable .risk-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .high .risk-dot { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+  .limited .risk-dot { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+  .minimal .risk-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .risk-label {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .unacceptable .risk-label { color: var(--red); }
+  .high .risk-label { color: var(--orange); }
+  .limited .risk-label { color: var(--accent2); }
+  .minimal .risk-label { color: var(--green); }
+  .risk-desc { font-size: 13px; color: var(--muted); flex: 1; }
+  .risk-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .unacceptable .risk-tag { background: rgba(244,105,75,0.2); color: var(--red); }
+  .high .risk-tag { background: rgba(245,166,35,0.2); color: var(--orange); }
+  .limited .risk-tag { background: rgba(77,159,255,0.2); color: var(--accent2); }
+  .minimal .risk-tag { background: rgba(62,207,142,0.2); color: var(--green); }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin: 32px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--navy);
+    z-index: 1;
+  }
+  .tl-item.done::before { background: var(--accent); }
+  .tl-item.urgent::before { border-color: var(--red); box-shadow: 0 0 8px var(--red); }
+  .tl-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tl-item.done .tl-date { color: var(--muted); }
+  .tl-title {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .tl-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ─── ACTION CARDS ─── */
+  .section-heading {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .action-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .action-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .action-card:hover {
+    border-color: rgba(232,197,71,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .action-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .action-num {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    flex-shrink: 0;
+    background: rgba(232,197,71,0.1);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .action-title {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    flex: 1;
+  }
+  .action-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .badge-urgent { background: rgba(244,105,75,0.2); color: var(--red); }
+  .badge-2025 { background: rgba(245,166,35,0.2); color: var(--orange); }
+  .badge-2026 { background: rgba(77,159,255,0.2); color: var(--accent2); }
+  .badge-ongoing { background: rgba(62,207,142,0.2); color: var(--green); }
+
+  .action-body {
+    padding: 0 20px 18px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: none;
+  }
+  .action-body.open { display: block; }
+  .action-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-top: 14px;
+    margin-bottom: 14px;
+  }
+  .action-steps {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .action-steps li {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .action-steps li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-family: monospace;
+  }
+
+  /* ─── QUIZ ─── */
+  .quiz-wrap {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .quiz-question {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+  .quiz-progress {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .quiz-opt {
+    padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    background: var(--card2);
+    color: var(--text);
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.selected { background: rgba(232,197,71,0.1); border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.correct { background: rgba(62,207,142,0.1); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(244,105,75,0.1); border-color: var(--red); color: var(--red); }
+  .quiz-feedback {
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.good { background: rgba(62,207,142,0.1); border-left: 3px solid var(--green); color: var(--green); }
+  .quiz-feedback.bad { background: rgba(244,105,75,0.1); border-left: 3px solid var(--red); color: var(--muted); }
+  .quiz-feedback.bad strong { color: var(--red); }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .btn {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: #f0d05a; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .quiz-result {
+    text-align: center;
+    padding: 32px 20px;
+  }
+  .quiz-score {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .quiz-score-label { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .quiz-verdict {
+    font-size: 18px;
+    color: var(--text);
+    margin: 20px 0 12px;
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 700;
+  }
+  .quiz-verdict-sub { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 500px; margin: 0 auto 24px; }
+
+  /* ─── GLOSSARY ─── */
+  .glossary-search {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .glossary-search:focus { outline: none; border-color: var(--accent); }
+  .glossary-search::placeholder { color: var(--muted); }
+
+  .glossary-item {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 16px 0;
+    cursor: pointer;
+  }
+  .glossary-item:last-child { border-bottom: none; }
+  .glossary-term {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .glossary-def {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .glossary-item.hidden { display: none; }
+
+  /* ─── CHECKER ─── */
+  .checker-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .checker-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .checker-item:hover { border-color: rgba(255,255,255,0.12); }
+  .checker-item.checked {
+    background: rgba(62,207,142,0.06);
+    border-color: rgba(62,207,142,0.3);
+  }
+  .checker-box {
+    width: 22px; height: 22px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+  .checker-item.checked .checker-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checker-check { color: var(--navy); font-size: 13px; font-weight: bold; display: none; }
+  .checker-item.checked .checker-check { display: block; }
+  .checker-content { flex: 1; }
+  .checker-label {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .checker-item.checked .checker-label { color: var(--green); }
+  .checker-hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .checker-category {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    margin: 24px 0 12px;
+  }
+  .checker-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .checker-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .checker-stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .checker-stats span { color: var(--accent); }
+
+  /* ─── PENALIZATIONS ─── */
+  .penalty-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .penalty-amount {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .penalty-card:nth-child(1) .penalty-amount { color: var(--red); }
+  .penalty-card:nth-child(2) .penalty-amount { color: var(--orange); }
+  .penalty-card:nth-child(3) .penalty-amount { color: var(--accent2); }
+  .penalty-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .penalty-note {
+    background: rgba(232,197,71,0.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+  .penalty-note strong { color: var(--accent); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .footer a { color: var(--accent2); text-decoration: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 30px; }
+    .main { padding: 28px 16px 60px; }
+    .tab-btn { padding: 12px 16px; font-size: 10px; }
+    .risk-level { flex-wrap: wrap; gap: 8px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section.active { animation: fadeUp 0.3s ease; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eu-badge"><span>🇪🇺</span> REGULAMENTUL (UE) 2024/1689 <span>· 13 IUNIE 2024</span></div>
+  <h1>Legea <em>AI</em> a UE —<br>Ce trebuie să știe<br>antreprenorii români</h1>
+  <p class="hero-sub">Un ghid practic, fără jargon juridic, cu acțiuni clare pentru afacerea ta. Primul act de reglementare global al inteligenței artificiale intră în vigoare etapizat 2024–2027.</p>
+  <div class="hero-meta">
+    <div class="meta-item">Publicat: <strong>12.07.2024</strong></div>
+    <div class="meta-item">În vigoare parțial: <strong>02.08.2024</strong></div>
+    <div class="meta-item">Aplicare completă: <strong>02.08.2026</strong></div>
+    <div class="meta-item">Actualizat: <strong>Iunie 2025</strong></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('overview')">📊 Prezentare</button>
+  <button class="tab-btn" onclick="showTab('timeline')">📅 Calendar</button>
+  <button class="tab-btn" onclick="showTab('actions')">⚡ Acțiuni</button>
+  <button class="tab-btn" onclick="showTab('checker')">✅ Checklist</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🧠 Test</button>
+  <button class="tab-btn" onclick="showTab('glossary')">📖 Glosar</button>
+  <button class="tab-btn" onclick="showTab('penalties')">⚠️ Sancțiuni</button>
+</nav>
+
+<div class="main">
+
+  <!-- ── OVERVIEW ── -->
+  <div id="overview" class="section active">
+    <div class="intro-text">
+      <strong>Pe scurt:</strong> AI Act-ul UE clasifică sistemele de inteligență artificială după nivelul de risc pe care îl prezintă. Cu cât riscul este mai mare, cu atât cerințele pentru compania ta sunt mai stricte. Dacă produci, vinzi, implementezi sau folosești AI în afacerea ta și activezi în UE, acest regulament te privește.
+    </div>
+
+    <div class="section-heading">Cele 4 niveluri de risc</div>
+    <p class="section-sub">Dă click pe fiecare nivel pentru a vedea ce înseamnă pentru afacerea ta.</p>
+
+    <div class="risk-pyramid">
+      <div class="risk-level unacceptable" onclick="toggleRiskDetail('r1')">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-label">RISC INACCEPTABIL — INTERZIS</div>
+          <div class="risk-desc">Sisteme AI complet interzise pe piața UE</div>
+          <div id="r1" style="display:none; margin-top:10px; font-size:13px; color:#c0bdb5; line-height:1.7">
+            <b style="color:#e8e4d9">Ce este interzis:</b><br>
+            • Manipularea subconștientă a comportamentului uman<br>
+            • Profilarea socială (social scoring) de tip stat-cetățean<br>
+            • Identificare biometrică în timp real în spații publice (cu excepții limitate pentru forțele de ordine)<br>
+            • Deducerea emoțiilor angajaților sau elevilor<br>
+            • Clasificarea persoanelor după etnie, religie, orientare sexuală din date biometrice<br>
+            <br>
+            <b style="color:#f4694b">Risc pentru tine:</b> Amendă până la 35 milioane EUR sau 7% din cifra de afaceri globală.
+          </div>
+        </div>
+        <div class="risk-tag">INTERZIS</div>
+      </div>
+
+      <div class="risk-level high" onclick="toggleRiskDetail('r2')">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-label">RISC RIDICAT — OBLIGAȚII STRICTE</div>
+          <div class="risk-desc">Sisteme AI cu cerințe obligatorii de conformitate</div>
+          <div id="r2" style="display:none; margin-top:10px; font-size:13px; color:#c0bdb5; line-height:1.7">
+            <b style="color:#e8e4d9">Domenii cu risc ridicat:</b><br>
+            • HR: recrutare automată, evaluarea angajaților, concediere<br>
+            • Credit scoring, evaluarea bonității clienților<br>
+            • Educație: acces, evaluare, admitere automată<br>
+            • Servicii publice: asistență socială, sănătate<br>
+            • Infrastructură critică (energie, apă, transport)<br>
+            • Biometrie: identificare la distanță<br>
+            <br>
+            <b style="color:#e8e4d9">Ce ești obligat să faci:</b><br>
+            → Documentație tehnică completă<br>
+            → Înregistrare în baza de date EU<br>
+            → Sistem de monitorizare continuă<br>
+            → Supraveghere umană<br>
+            → Evaluare a riscurilor
+          </div>
+        </div>
+        <div class="risk-tag">STRICT REGLEMENTAT</div>
+      </div>
+
+      <div class="risk-level limited" onclick="toggleRiskDetail('r3')">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-label">RISC LIMITAT — TRANSPARENȚĂ</div>
+          <div class="risk-desc">Obligație de informare a utilizatorilor</div>
+          <div id="r3" style="display:none; margin-top:10px; font-size:13px; color:#c0bdb5; line-height:1.7">
+            <b style="color:#e8e4d9">Exemple:</b><br>
+            • Chatboți și asistenți virtuali<br>
+            • Generatoare de conținut (text, imagini, video)<br>
+            • Sisteme deepfake<br>
+            <br>
+            <b style="color:#e8e4d9">Ce ești obligat să faci:</b><br>
+            → Informezi utilizatorii că interacționează cu AI<br>
+            → Marchezi conținutul generat de AI<br>
+            → Aplici watermarking tehnic pentru conținut sintetic
+          </div>
+        </div>
+        <div class="risk-tag">TRANSPARENȚĂ OBLIGATORIE</div>
+      </div>
+
+      <div class="risk-level minimal" onclick="toggleRiskDetail('r4')">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-label">RISC MINIM — LIBER</div>
+          <div class="risk-desc">Utilizare fără obligații speciale</div>
+          <div id="r4" style="display:none; margin-top:10px; font-size:13px; color:#c0bdb5; line-height:1.7">
+            <b style="color:#e8e4d9">Exemple:</b><br>
+            • Filtre anti-spam email<br>
+            • Recomandări de produse în e-commerce<br>
+            • Jocuri video cu AI<br>
+            • AI pentru optimizarea stocurilor<br>
+            <br>
+            <b style="color:#4d9fff">Recomandare:</b> Chiar dacă nu ești obligat, adoptarea de bune practici voluntare este avantajoasă pe termen lung.
+          </div>
+        </div>
+        <div class="risk-tag">FĂRĂ RESTRICȚII</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; padding: 20px; background: var(--card); border-radius: 10px; border: 1px solid rgba(77,159,255,0.2);">
+      <div style="font-family:'Syne',sans-serif; font-weight:700; color:var(--accent2); margin-bottom:10px">🤔 Cum știi în ce categorie ești?</div>
+      <p style="font-size:14px; color:var(--muted); line-height:1.7">Întreabă-te: <strong style="color:var(--text)">„Poate sistemul meu AI să afecteze drepturile fundamentale, siguranța sau accesul la servicii esențiale ale unei persoane?"</strong> Dacă răspunsul este DA sau NU ȘTIU, ești probabil în categoria risc ridicat și trebuie să iei măsuri. Dacă AI-ul tău optimizează procese interne fără a afecta direct oameni, ești probabil în categoria risc minim.</p>
+    </div>
+  </div>
+
+  <!-- ── TIMELINE ── -->
+  <div id="timeline" class="section">
+    <div class="section-heading">Calendarul de conformitate</div>
+    <p class="section-sub">Regulamentul se aplică etapizat. Verifică ce termene te privesc pe tine.</p>
+
+    <div class="timeline">
+      <div class="tl-item done">
+        <div class="tl-date">12 IULIE 2024</div>
+        <div class="tl-title">Publicare în Jurnalul Oficial UE</div>
+        <div class="tl-body">AI Act-ul este publicat și intră în vigoare 20 de zile mai târziu.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-date">2 AUGUST 2024</div>
+        <div class="tl-title">Intrarea în vigoare</div>
+        <div class="tl-body">Regulamentul intră formal în vigoare, deși majority obligațiilor se aplică etapizat.</div>
+      </div>
+      <div class="tl-item urgent">
+        <div class="tl-date">2 FEBRUARIE 2025 — ⚡ TRECUT</div>
+        <div class="tl-title">Interdicțiile pentru riscuri inacceptabile</div>
+        <div class="tl-body">Toate sistemele AI cu risc inacceptabil (manipulare, social scoring, biometrie interzisă) trebuie oprite. Sancțiunile sunt deja aplicabile.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 MAI 2025</div>
+        <div class="tl-title">Codul de bune practici pentru modele AI de uz general</div>
+        <div class="tl-body">Comisia Europeană publică primul cod de practici pentru modele AI puternice (ex: ChatGPT, Claude, Gemini). Relevant dacă integrezi API-uri AI în produsele tale.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 AUGUST 2025</div>
+        <div class="tl-title">Obligații pentru modele AI de uz general (GPAI)</div>
+        <div class="tl-body">Companiile care dezvoltă sau distribuie modele AI de mare putere (cu impact sistemic) trebuie să respecte cerințe speciale: transparență, evaluare, raportare incidente.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 AUGUST 2026 — 🎯 DATA CHEIE</div>
+        <div class="tl-title">Aplicare completă pentru sisteme cu risc ridicat</div>
+        <div class="tl-body">Toate obligațiile pentru sistemele AI cu risc ridicat intră în vigoare. Documentație, înregistrare, audit, supraveghere umană — totul trebuie pregătit până atunci.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 AUGUST 2027</div>
+        <div class="tl-title">Sisteme AI în produse reglementate</div>
+        <div class="tl-body">Sisteme AI integrate în dispozitive medicale, vehicule, echipamente industriale au termen extins până în 2027 pentru conformitate completă.</div>
+      </div>
+    </div>
+
+    <div style="padding:16px 20px; background: rgba(232,197,71,0.08); border:1px solid var(--border); border-radius:8px; font-size:14px; color: var(--muted);">
+      💡 <strong style="color:var(--accent)">Sfat practic:</strong> Nu lăsa totul pe 2026. Conformitatea necesită timp și resurse. Companiile care încep pregătirile acum vor fi mai bine poziționate și vor evita costurile ridicate ale remedierii de urgență.
+    </div>
+  </div>
+
+  <!-- ── ACTIONS ── -->
+  <div id="actions" class="section">
+    <div class="section-heading">Acțiuni concrete pentru afacerea ta</div>
+    <p class="section-sub">Pași practici, ordonați după prioritate. Dă click pe fiecare pentru detalii.</p>
+
+    <div class="action-grid">
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">01</div>
+          <div class="action-title">Inventariază toate sistemele AI din afacerea ta</div>
+          <div class="action-badge badge-urgent">URGENT</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">Nu poți respecta regulamentul dacă nu știi ce sisteme AI folosești. Asta include atât software propriu, cât și instrumente terțe care conțin AI.</div>
+          <ul class="action-steps">
+            <li>Listează toate uneltele cu componente AI (ChatGPT, Copilot, sisteme HR, CRM cu scoring, chatboți, sisteme de recrutare)</li>
+            <li>Identifică scopul fiecăruia și cine este afectat (clienți? angajați? terțe persoane?)</li>
+            <li>Clasifică fiecare sistem pe nivelul de risc (minim / limitat / ridicat / inacceptabil)</li>
+            <li>Documentează furnizorul, versiunea și modul de utilizare al fiecărui sistem</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">02</div>
+          <div class="action-title">Oprește imediat practicile interzise</div>
+          <div class="action-badge badge-urgent">INTERZIS DIN FEB 2025</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">Interdicțiile sunt deja în vigoare. Orice sistem care manipulează subconștient utilizatorii sau deduce emoțiile angajaților trebuie oprit imediat.</div>
+          <ul class="action-steps">
+            <li>Verifică dacă folosești AI pentru a analiza emoțiile angajaților sau clienților (facial recognition pentru stare emoțională)</li>
+            <li>Verifică dacă sistemele tale fac profilare socială care influențează accesul la servicii</li>
+            <li>Elimină orice formă de manipulare comportamentală subconștientă prin AI</li>
+            <li>Dacă ai dubii, consultă un avocat specializat în drept digital înainte de a continua</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">03</div>
+          <div class="action-title">Adaugă transparență la chatboți și conținut generat AI</div>
+          <div class="action-badge badge-2025">2025</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">Dacă ai un chatbot sau generezi conținut cu AI (texte, imagini, video), ești obligat să informezi utilizatorii. Este o cerință simplă, dar ignorarea ei atrage sancțiuni.</div>
+          <ul class="action-steps">
+            <li>Adaugă mesaj clar „Acesta este un asistent virtual bazat pe AI" la chatboții tăi</li>
+            <li>Marchează conținutul generat de AI cu mențiunea „Conținut generat automat" sau echivalent</li>
+            <li>Actualizează termenii și condițiile pentru a reflecta utilizarea AI</li>
+            <li>Dacă generezi imagini sau video sintetice, implementează watermarking sau metadata</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">04</div>
+          <div class="action-title">Dacă folosești AI în HR, pregătești-te pentru audit</div>
+          <div class="action-badge badge-2026">PÂNĂ ÎN 2026</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">Sistemele AI de recrutare, evaluare a performanței sau decizii de concediere sunt în categoria „risc ridicat". Au cele mai stricte cerințe din regulament.</div>
+          <ul class="action-steps">
+            <li>Evaluează dacă software-ul tău HR folosește AI pentru sortarea CV-urilor sau scoring candidați</li>
+            <li>Cere furnizorului de software HR documentația de conformitate cu AI Act</li>
+            <li>Asigură-te că există întotdeauna un om care revizuiește deciziile finale de angajare/concediere</li>
+            <li>Documentează criteriile de decizie și asigură-te că nu există discriminare</li>
+            <li>Informează angajații când folosești AI pentru a-i evalua</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">05</div>
+          <div class="action-title">Actualizează contractele cu furnizorii de AI</div>
+          <div class="action-badge badge-2025">2025</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">Dacă cumperi sau integrezi sisteme AI de la furnizori terți și le folosești în context cu risc ridicat, responsabilitatea se împarte. Clarifică asta contractual.</div>
+          <ul class="action-steps">
+            <li>Cere furnizorilor tăi de AI documentația de conformitate EU AI Act (Declaration of Conformity)</li>
+            <li>Include clauze contractuale care obligă furnizorul să notifice modificările sistemului</li>
+            <li>Stabilește cine este responsabil (tu ca implementator sau furnizorul) în caz de incident</li>
+            <li>Verifică dacă furnizorii non-europeni respectă regulamentul (se aplică și lor dacă piața lor este UE)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">06</div>
+          <div class="action-title">Numește un responsabil intern pentru AI</div>
+          <div class="action-badge badge-2026">RECOMANDAT</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">La fel cum ai un DPO (Data Protection Officer) pentru GDPR, este recomandat să ai un responsabil care urmărește conformitatea cu AI Act. Nu e obligatoriu legal, dar e o bună practică.</div>
+          <ul class="action-steps">
+            <li>Desemnează o persoană din echipă responsabilă cu urmărirea obligațiilor AI Act</li>
+            <li>Oferă-i training în domeniul reglementărilor AI (cursuri online gratuite disponibile la platforma EU AI Office)</li>
+            <li>Creează un proces intern de aprobare pentru orice sistem AI nou implementat</li>
+            <li>Documentează toate deciziile de implementare AI pentru audit viitor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">07</div>
+          <div class="action-title">Înregistrează sistemele cu risc ridicat în baza de date EU</div>
+          <div class="action-badge badge-2026">PÂNĂ ÎN 2026</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">Sistemele AI cu risc ridicat trebuie înregistrate în baza de date europeană de IA (EU AI database), gestionată de Comisia Europeană. Aceasta asigură transparența publică.</div>
+          <ul class="action-steps">
+            <li>Identifică sistemele tale care se califică drept „risc ridicat" (HR, credit scoring, infrastructură critică)</li>
+            <li>Pregătește documentația necesară: descrierea sistemului, scopul, riscurile, măsuri de diminuare</li>
+            <li>Înregistrează-te pe platforma EU AI database (disponibilă din 2025 la ai.eu)</li>
+            <li>Actualizează înregistrarea la orice modificare semnificativă a sistemului</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card" onclick="toggleAction(this)">
+        <div class="action-card-head">
+          <div class="action-num">08</div>
+          <div class="action-title">Investește în alfabetizare AI pentru echipa ta</div>
+          <div class="action-badge badge-ongoing">CONTINUU</div>
+        </div>
+        <div class="action-body">
+          <div class="action-desc">AI Act-ul cere explicit ca personalul care lucrează cu sisteme AI să aibă nivelul adecvat de „alfabetizare AI". Asta nu înseamnă să devii programator — înseamnă să înțelegi ce face AI-ul și limitele lui.</div>
+          <ul class="action-steps">
+            <li>Organizează sesiuni interne de informare despre AI Act pentru echipa ta</li>
+            <li>Accesează resursele gratuite de training de pe platforma AI Office a UE (digital-skills-jobs.ec.europa.eu)</li>
+            <li>Documentează training-urile efectuate (necesar pentru audit)</li>
+            <li>Include criterii legate de AI în procesul de onboarding al noilor angajați</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CHECKLIST ── -->
+  <div id="checker" class="section">
+    <div class="section-heading">Lista de verificare a conformității</div>
+    <p class="section-sub">Bifează ce ai realizat deja. Lista se salvează în sesiunea curentă.</p>
+
+    <div class="checker-stats">
+      <div>Completat: <span id="check-count">0</span> / <span id="check-total">0</span></div>
+      <div id="check-pct">0%</div>
+    </div>
+    <div class="checker-progress-bar">
+      <div class="checker-progress-fill" id="check-fill" style="width:0%"></div>
+    </div>
+
+    <div class="checker-grid" id="checker-grid">
+
+      <div class="checker-category">📋 EVALUARE INIȚIALĂ</div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am inventariat toate sistemele AI din companie</div>
+          <div class="checker-hint">Lista completă a tuturor instrumentelor care conțin componente AI</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am clasificat fiecare sistem pe niveluri de risc</div>
+          <div class="checker-hint">Minim / Limitat / Ridicat / Inacceptabil</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am identificat ce rol am: furnizor, distribuitor sau implementator</div>
+          <div class="checker-hint">Rolul tău determină exact ce obligații ai sub AI Act</div>
+        </div>
+      </div>
+
+      <div class="checker-category">🚫 OBLIGAȚII IMEDIATE (ACTIVE DIN FEB 2025)</div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Nu folosesc sisteme AI pentru manipulare subconștientă</div>
+          <div class="checker-hint">Tehnici care influențează comportamentul fără conștientizare</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Nu folosesc AI pentru profilare socială discriminatorie</div>
+          <div class="checker-hint">Scoruri bazate pe comportament social care limitează accesul la servicii</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Nu deduc emoțiile angajaților sau elevilor cu AI</div>
+          <div class="checker-hint">Sisteme de facial recognition sau analiză vocală pentru stare emoțională la locul de muncă</div>
+        </div>
+      </div>
+
+      <div class="checker-category">💬 TRANSPARENȚĂ (CHATBOȚI & CONȚINUT AI)</div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Chatboții mei informează utilizatorii că sunt AI</div>
+          <div class="checker-hint">Mesaj clar la început de conversație</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Conținutul generat AI este marcat corespunzător</div>
+          <div class="checker-hint">Texte, imagini, video sintetice au mențiune vizibilă</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am actualizat Termenii și Condițiile pentru utilizarea AI</div>
+          <div class="checker-hint">Utilizatorii sunt informați despre cum folosești AI</div>
+        </div>
+      </div>
+
+      <div class="checker-category">🏢 SISTEME HR CU AI</div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am verificat dacă software-ul HR are componente AI pentru decizii</div>
+          <div class="checker-hint">Sortare CV, scoring candidați, evaluare performanță automatizată</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Deciziile HR finale sunt luate de oameni, nu doar de AI</div>
+          <div class="checker-hint">Obligatoriu: supraveghere umană pentru decizii cu impact semnificativ</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Angajații știu că AI-ul este folosit în evaluarea lor</div>
+          <div class="checker-hint">Cerință de transparență față de persoanele afectate</div>
+        </div>
+      </div>
+
+      <div class="checker-category">📄 DOCUMENTAȚIE & CONTRACTE</div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am cerut furnizorilor AI documentația de conformitate</div>
+          <div class="checker-hint">Declaration of Conformity sau echivalent pentru sisteme risc ridicat</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Contractele cu furnizorii AI includ clauze de conformitate</div>
+          <div class="checker-hint">Notificare modificări, responsabilitate incidente</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am desemnat un responsabil intern pentru AI</div>
+          <div class="checker-hint">Persoana care urmărește conformitatea și documentează deciziile</div>
+        </div>
+      </div>
+
+      <div class="checker-category">🎓 TRAINING & PREGĂTIRE</div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Echipa mea a primit training de bază despre AI Act</div>
+          <div class="checker-hint">Sesiune informativă documentată, cel puțin 1 oră</div>
+        </div>
+      </div>
+      <div class="checker-item" onclick="toggleCheck(this)">
+        <div class="checker-box"><div class="checker-check">✓</div></div>
+        <div class="checker-content">
+          <div class="checker-label">Am un plan de monitorizare continuă a conformității</div>
+          <div class="checker-hint">Review anual sau la orice schimbare majoră a sistemelor AI</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div id="quiz" class="section">
+    <div class="section-heading">Testează-ți cunoștințele</div>
+    <p class="section-sub">5 întrebări practice despre AI Act. Fără trucuri — scenarii reale de business.</p>
+
+    <div class="quiz-wrap" id="quiz-wrap">
+      <div class="quiz-progress" id="quiz-progress">Întrebarea 1 din 5</div>
+      <div class="quiz-question" id="quiz-q"></div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-fb"></div>
+      <div class="quiz-nav">
+        <div id="quiz-score-live" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)"></div>
+        <button class="btn btn-primary" id="quiz-next" onclick="nextQuestion()" style="display:none">Următoarea →</button>
+      </div>
+    </div>
+
+    <div id="quiz-result" style="display:none">
+      <div class="quiz-wrap quiz-result">
+        <div class="quiz-score" id="final-score">0/5</div>
+        <div class="quiz-score-label">răspunsuri corecte</div>
+        <div class="quiz-verdict" id="final-verdict"></div>
+        <div class="quiz-verdict-sub" id="final-sub"></div>
+        <button class="btn btn-primary" onclick="restartQuiz()">Reia testul</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GLOSSARY ── -->
+  <div id="glossary" class="section">
+    <div class="section-heading">Glosar de termeni</div>
+    <p class="section-sub">Termenii tehnici explicați simplu. Caută termenul care te interesează.</p>
+
+    <input type="text" class="glossary-search" placeholder="Caută un termen... (ex: furnizor, biometrie)" oninput="filterGlossary(this.value)">
+
+    <div id="glossary-list">
+      <div class="glossary-item">
+        <div class="glossary-term">Sistem AI (Artificial Intelligence System)</div>
+        <div class="glossary-def">Un software care, pe baza unor obiective definite de om, generează rezultate (predicții, conținut, recomandări, decizii) care influențează mediul real. Diferit de software tradițional: AI „învață" din date, nu urmează reguli fixe prestabilite de oameni.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Furnizor (Provider)</div>
+        <div class="glossary-def">Compania sau persoana care dezvoltă și introduce pe piață un sistem AI sub propriul brand. Dacă tu construiești un produs AI și îl vinzi altora, ești furnizor. Ai cele mai mari obligații din lanțul valoric.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Implementator (Deployer)</div>
+        <div class="glossary-def">Entitatea care folosește un sistem AI în activitatea sa (ex: folosești un chatbot cumpărat de la altcineva). Obligațiile tale sunt mai puțin stricte decât ale furnizorului, dar există — mai ales pentru sisteme cu risc ridicat.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Risc ridicat (High-risk AI)</div>
+        <div class="glossary-def">Sisteme AI care pot afecta semnificativ drepturile fundamentale, sănătatea sau siguranța oamenilor. Includ: sisteme HR (recrutare, evaluare), credit scoring, sisteme educaționale, identificare biometrică, infrastructură critică. Necesită documentație, înregistrare și supraveghere umană.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">GPAI — Model AI de Uz General (General Purpose AI)</div>
+        <div class="glossary-def">Modele AI foarte puternice care pot îndeplini o gamă largă de sarcini (ex: ChatGPT, Claude, Gemini, Llama). Dacă construiești produse pe baza acestor modele, nu ești automat GPAI provider — ești implementator. Dacă tu antrenezi și distribui modelul de bază, atunci ești GPAI provider cu obligații speciale.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Model cu impact sistemic</div>
+        <div class="glossary-def">GPAI cu capacitate computațională de antrenament foarte mare (prag: 10^25 FLOPs). Obligații suplimentare: raportare incidente, evaluare adversarială. Practic, doar giganții tech (OpenAI, Google, Meta, Anthropic) intră în această categorie.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Evaluarea conformității (Conformity Assessment)</div>
+        <div class="glossary-def">Procesul prin care se demonstrează că un sistem AI cu risc ridicat îndeplinește cerințele regulamentului. Poate fi auto-evaluare (pentru unele categorii) sau evaluare de terță parte acreditată (pentru categorii mai sensibile).</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Documentație tehnică</div>
+        <div class="glossary-def">Setul de documente obligatorii pentru sisteme AI cu risc ridicat: descrierea sistemului, date folosite pentru antrenament, performanțe, limitări, măsuri de securitate. Trebuie păstrată minim 10 ani și prezentată autorităților la cerere.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Supraveghere umană (Human Oversight)</div>
+        <div class="glossary-def">Obligația că un om competent poate monitoriza, interveni și opri un sistem AI cu risc ridicat. Nu e suficient că „teoretic poți opri" sistemul — trebuie proceduri clare, persoane desemnate și posibilitate reală de control.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Identificare biometrică la distanță</div>
+        <div class="glossary-def">Identificarea automată a persoanelor din imagini/video fără participarea activă a acestora (ex: facial recognition pe stradă). Este considerată risc ridicat și interzisă în timp real în spații publice, cu excepții foarte stricte pentru forțele de ordine.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Spațiu de testare reglementat (Regulatory Sandbox)</div>
+        <div class="glossary-def">Mediu controlat, stabilit de autoritățile naționale, unde companiile (mai ales startup-uri și IMM-uri) pot testa sisteme AI inovatoare cu obligații mai flexibile. România trebuie să creeze un astfel de sandbox. Util pentru a testa produse AI înainte de lansare.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Alfabetizare AI (AI Literacy)</div>
+        <div class="glossary-def">Cerința ca persoanele care lucrează cu sisteme AI să aibă cunoștințe suficiente pentru a înțelege funcționarea, limitele și riscurile sistemului. Nu e nevoie să știi programare, dar trebuie să înțelegi ce face și ce nu face sistemul cu care lucrezi.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Marcaj CE pentru AI</div>
+        <div class="glossary-def">Similar marcajului CE de pe produse fizice, sistemele AI cu risc ridicat vor trebui să poarte marcaj CE după evaluarea conformității. Permite libera circulație în piața internă UE fără verificări suplimentare de la fiecare stat.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Autoritatea Națională de Supraveghere AI</div>
+        <div class="glossary-def">Fiecare stat UE trebuie să desemneze o autoritate competentă pentru supravegherea AI Act. În România, aceasta nu a fost încă definitiv stabilită (2025). Probabil va fi ANPDCP (Autoritatea pentru Protecția Datelor) sau o nouă entitate.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PENALTIES ── -->
+  <div id="penalties" class="section">
+    <div class="section-heading">Sancțiuni și penalități</div>
+    <p class="section-sub">Ce riscă compania ta dacă nu respectă regulamentul. Valorile sunt pentru companii mari — pentru IMM-uri se aplică principiul proporționalității.</p>
+
+    <div class="penalty-card">
+      <div class="penalty-amount">Până la 35 milioane EUR sau 7% din cifra de afaceri globală</div>
+      <div class="penalty-desc"><strong style="color:var(--text)">Pentru:</strong> Utilizarea sistemelor AI interzise (risc inacceptabil). Manipulare comportamentală, social scoring, deducere emoții angajați, identificare biometrică ilegală. <em>Cea mai gravă categorie — sancțiunile au început din <strong style="color:var(--red)">februarie 2025</strong>.</em></div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-amount">Până la 15 milioane EUR sau 3% din cifra de afaceri globală</div>
+      <div class="penalty-desc"><strong style="color:var(--text)">Pentru:</strong> Nerespectarea cerințelor pentru sisteme cu risc ridicat. Lipsa documentației, neraportarea incidentelor, lipsa supravegherii umane, neînregistrarea în baza de date EU. <em>Aceste obligații intră în vigoare <strong style="color:var(--orange)">august 2026</strong>.</em></div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-amount">Până la 7,5 milioane EUR sau 1,5% din cifra de afaceri globală</div>
+      <div class="penalty-desc"><strong style="color:var(--text)">Pentru:</strong> Furnizarea de informații incorecte sau incomplete autorităților de supraveghere. Nerespectarea obligațiilor de transparență.</div>
+    </div>
+
+    <div class="penalty-note">
+      <strong>ℹ️ Important pentru IMM-uri și startup-uri:</strong><br>
+      Regulamentul prevede explicit că sancțiunile aplicate IMM-urilor și startup-urilor trebuie să fie <strong>proporționale</strong> cu dimensiunea și capacitatea financiară a companiei. Nu vei primi o amendă de 35 mil. EUR dacă ai o firmă mică. Cu toate acestea, <strong>obligațiile de conformitate sunt aceleași</strong> — trebuie respectate indiferent de dimensiunea companiei. Ignorarea lor poate duce la suspendarea activității sau la interdicția de a vinde pe piața UE, ceea ce poate fi mai dăunător decât amenda în sine.
+    </div>
+
+    <div style="margin-top:24px; padding:20px; background:var(--card); border-radius:10px; border:1px solid rgba(62,207,142,0.2);">
+      <div style="font-family:'Syne',sans-serif; font-weight:700; color:var(--green); margin-bottom:10px">✅ Cum te protejezi de sancțiuni</div>
+      <div style="font-size:14px; color:var(--muted); line-height:1.8">
+        1. <strong style="color:var(--text)">Documentează totul</strong> — deciziile de implementare, evaluările de risc, training-urile echipei<br>
+        2. <strong style="color:var(--text)">Acționează proactiv</strong> — conformitatea înainte de termenele limită arată bună credință<br>
+        3. <strong style="color:var(--text)">Cooperează cu autoritățile</strong> — raportarea voluntară a incidentelor reduce sancțiunile<br>
+        4. <strong style="color:var(--text)">Consultă un specialist</strong> — un avocat în tech law sau un consultant AI compliance poate evita costurile mult mai mari ale non-conformității
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>Ghid informativ bazat pe <a href="https://eur-lex.europa.eu/legal-content/RO/TXT/HTML/?uri=OJ:L_202401689" target="_blank">Regulamentul (UE) 2024/1689 — AI Act</a></div>
+  <div style="margin-top:6px">Acest document are scop informativ și nu constituie consultanță juridică · Verifică întotdeauna cu un specialist</div>
+</div>
+
+<script>
+  // ─── TABS ───
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ─── RISK DETAIL ───
+  function toggleRiskDetail(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // ─── ACTION CARDS ───
+  function toggleAction(card) {
+    const body = card.querySelector('.action-body');
+    body.classList.toggle('open');
+  }
+
+  // ─── CHECKER ───
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+  }
+  function updateProgress() {
+    const all = document.querySelectorAll('.checker-item');
+    const done = document.querySelectorAll('.checker-item.checked');
+    const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+    document.getElementById('check-count').textContent = done.length;
+    document.getElementById('check-total').textContent = all.length;
+    document.getElementById('check-pct').textContent = pct + '%';
+    document.getElementById('check-fill').style.width = pct + '%';
+  }
+  window.addEventListener('load', () => {
+    updateProgress();
+    initQuiz();
+  });
+
+  // ─── GLOSSARY ───
+  function filterGlossary(q) {
+    document.querySelectorAll('.glossary-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.classList.toggle('hidden', !text.includes(q.toLowerCase()));
+    });
+  }
+
+  // ─── QUIZ ───
+  const questions = [
+    {
+      q: "Compania ta folosește un chatbot pe site pentru asistență clienți. Botul este alimentat de AI. Ce trebuie să faci obligatoriu conform AI Act?",
+      opts: ["Nimic, chatboții nu sunt reglementați", "Să informezi utilizatorii că interacționează cu un sistem AI", "Să înregistrezi botul în baza de date europeană", "Să obții aprobare de la autoritatea națională"],
+      correct: 1,
+      explain: "Chatboții intră în categoria 'risc limitat'. Obligația principală este transparența: utilizatorii trebuie informați că vorbesc cu AI. Este o cerință simplă dar obligatorie."
+    },
+    {
+      q: "Firma ta de recrutare folosește un software AI care sortează automat CV-urile și acordă scoruri candidaților. În ce categorie de risc intră acest sistem?",
+      opts: ["Risc minim — nu afectează direct oamenii", "Risc limitat — necesită doar transparență", "Risc ridicat — necesită documentație și supraveghere umană", "Risc inacceptabil — este interzis"],
+      correct: 2,
+      explain: "Sistemele AI folosite în procesul de recrutare sunt explicit menționate în categoria 'risc ridicat'. Motivul: pot determina parcursul profesional al unei persoane și pot perpetua discriminarea. Trebuie să ai documentație, supraveghere umană și să înregistrezi sistemul."
+    },
+    {
+      q: "Vrei să implementezi un sistem AI care analizează expresiile faciale ale angajaților în timpul orelor de lucru pentru a detecta nivelul de stres și productivitate. Este legal?",
+      opts: ["Da, cu acordul scris al angajaților", "Da, dacă le comunici că îi monitorizezi", "Nu, este interzis de AI Act", "Da, dacă sistemul are acuratețe de cel puțin 85%"],
+      correct: 2,
+      explain: "AI Act interzice explicit sistemele destinate detectării stării emoționale a angajaților la locul de muncă. Această practică este clasificată ca 'risc inacceptabil' și este interzisă indiferent de consimțământ. Interdicția este activă din februarie 2025."
+    },
+    {
+      q: "Ești o firmă mică (10 angajați) care vinde un produs software cu funcționalități AI pentru managementul stocurilor. Ești scutit de obligațiile AI Act pentru că ești IMM?",
+      opts: ["Da, IMM-urile sunt scutite complet", "Da, dar numai dacă cifra de afaceri e sub 10 milioane EUR", "Nu, obligațiile sunt aceleași, doar sancțiunile sunt proporționale", "Depinde de sectorul de activitate"],
+      correct: 2,
+      explain: "IMM-urile NU sunt scutite de obligații. Regulamentul prevede că sancțiunile aplicate vor fi proporționale cu dimensiunea firmei, dar cerințele tehnice (documentație, transparență, etc.) se aplică tuturor. Totuși, IMM-urile beneficiază de sprijin special (sandbox-uri, ghiduri gratuite)."
+    },
+    {
+      q: "Compania ta din România vinde un produs SaaS cu AI unui client din Germania. Clientul german folosește sistemul în procese HR (evaluare angajați). Cine are obligațiile principale de conformitate cu AI Act?",
+      opts: ["Compania română ca furnizor — are obligațiile cele mai mari", "Clientul german ca implementator — are toate obligațiile", "Ambele companii au obligații, dar diferite ca natură și amploare", "Nimeni — SaaS-ul nu se supune AI Act dacă furnizorul este din România"],
+      correct: 2,
+      explain: "Ambele au obligații, dar diferite: TU ca furnizor trebuie să furnizezi documentație tehnică, instrucțiuni clare de utilizare și să asiguri că sistemul poate fi supravegheat uman. CLIENTUL ca implementator trebuie să folosească sistemul conform instrucțiunilor, să informeze angajații și să asigure supravegherea umană a deciziilor finale."
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  function initQuiz() {
+    current = 0; score = 0; answered = false;
+    document.getElementById('quiz-wrap').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    document.getElementById('quiz-progress').textContent = `Întrebarea ${current+1} din ${questions.length}`;
+    document.getElementById('quiz-q').textContent = q.q;
+    document.getElementById('quiz-score-live').textContent = `Scor: ${score}/${current}`;
+    document.getElementById('quiz-fb').className = 'quiz-feedback';
+    document.getElementById('quiz-fb').textContent = '';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = '';
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(i);
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(i) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const btns = document.querySelectorAll('.quiz-opt');
+    btns[i].classList.add(i === q.correct ? 'correct' : 'wrong');
+    btns[q.correct].classList.add('correct');
+    if (i === q.correct) score++;
+
+    const fb = document.getElementById('quiz-fb');
+    if (i === q.correct) {
+      fb.className = 'quiz-feedback show good';
+      fb.textContent = '✓ Corect! ' + q.explain;
+    } else {
+      fb.className = 'quiz-feedback show bad';
+      fb.innerHTML = '<strong>✗ Incorect.</strong> ' + q.explain;
+    }
+    document.getElementById('quiz-next').style.display = 'inline-block';
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current >= questions.length) {
+      showResult();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function showResult() {
+    document.getElementById('quiz-wrap').style.display = 'none';
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('final-score').textContent = score + '/' + questions.length;
+    const verdicts = [
+      ['Necesită atenție urgentă', 'Cunoștințele tale despre AI Act sunt limitate. Îți recomandăm să parcurgi toate secțiunile acestui ghid și să consulți un specialist în compliance AI înainte de a continua cu sistemele actuale.'],
+      ['Baze solide, mai e de lucru', 'Ai înțeles aspectele de bază, dar există lacune care te-ar putea expune riscului. Revizuiește secțiunile despre obligații și checklist-ul de conformitate.'],
+      ['Bine pregătit!', 'Ai o înțelegere bună a regulamentului. Asigură-te că aplici cunoștințele practice în compania ta, mai ales pe checklist-ul de conformitate.'],
+      ['Expert în AI Act!', 'Felicitări! Ai o înțelegere excelentă a regulamentului. Acum asigură-te că echipa ta are același nivel de cunoaștere și că procesele interne reflectă aceste cunoștințe.']
+    ];
+    const idx = score <= 1 ? 0 : score <= 2 ? 1 : score <= 4 ? 2 : 3;
+    document.getElementById('final-verdict').textContent = verdicts[idx][0];
+    document.getElementById('final-sub').textContent = verdicts[idx][1];
+  }
+
+  function restartQuiz() {
+    initQuiz();
+  }
+</script>
+</body>
+</html>
